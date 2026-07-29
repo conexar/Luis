@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luis Sandobal | Asesor Inmobiliario</title>
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#0F172A">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Luis Sandobal">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#0f172a',
+                            900: '#0a0f1d',
+                            950: '#05070e',
+                        },
+                        copper: {
+                            400: '#e09f67',
+                            500: '#c87d55',
+                            600: '#b86b3f',
+                            700: '#96522c'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- QRCode.js library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #05070e;
+            color: #f8fafc;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* Glassmorphism Card Effect */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(200, 125, 85, 0.2);
+        }
+
+        .glass-modal {
+            background: rgba(10, 15, 29, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(200, 125, 85, 0.3);
+        }
+
+        .copper-gradient-btn {
+            background: linear-gradient(135deg, #c87d55 0%, #b86b3f 100%);
+            box-shadow: 0 4px 15px rgba(200, 125, 85, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .copper-gradient-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(200, 125, 85, 0.45);
+        }
+
+        .copper-outline-btn {
+            border: 1.5px solid #c87d55;
+            color: #f8fafc;
+            transition: all 0.3s ease;
+        }
+
+        .copper-outline-btn:hover {
+            background: rgba(200, 125, 85, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .copper-text-gradient {
+            background: linear-gradient(135deg, #f3d0b3 0%, #c87d55 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .avatar-glow {
+            box-shadow: 0 0 25px rgba(200, 125, 85, 0.35);
+        }
+
+        /* Curved Header Mask */
+        .banner-curved {
+            clip-path: ellipse(115% 100% at 50% 0%);
+        }
+
+        /* Modal Animation */
+        .modal {
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease-in-out;
+            transform: scale(0.95);
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1);
+        }
+
+        .overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-gradient-to-b from-navy-950 via-navy-900 to-navy-950">
+
+    <!-- Container Card -->
+    <div class="w-full max-w-md glass-card rounded-3xl p-6 sm:p-8 text-center shadow-2xl relative overflow-hidden">
+        
+        <!-- Top Decorative Background Accent -->
+        <div class="absolute -top-24 -left-24 w-48 h-48 bg-copper-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-48 h-48 bg-copper-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- Banner Header Image con Borde Inferior Cobre en Arco Cóncavo/Convexo -->
+        <div class="mb-2 -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 relative p-[3px] bg-gradient-to-b from-transparent via-copper-500/40 to-copper-500/60 banner-curved">
+            <div class="relative overflow-hidden banner-curved">
+                <img src="https://i.postimg.cc/jdW7YDcs/Whats-App-Image-2026-07-28-at-13-23-21.jpg" 
+                     alt="Header Banner" 
+                     class="w-full h-36 sm:h-40 object-cover object-center">
+                <div class="absolute inset-0 bg-gradient-to-t from-navy-900 via-transparent to-transparent opacity-80"></div>
+            </div>
+        </div>
+
+        <!-- PWA Install Banner Button (Top Right Header) -->
+        <div class="flex justify-between items-center mb-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-copper-500/10 text-copper-400 border border-copper-500/20">
+                <i class="fa-solid fa-gem text-[10px]"></i> Real Estate Professional
+            </span>
+            <button onclick="openModal('pwaModal')" class="text-xs text-slate-400 hover:text-copper-400 transition flex items-center gap-1.5 bg-slate-800/60 px-3 py-1.5 rounded-full border border-slate-700/50">
+                <i class="fa-solid fa-mobile-screen-button text-copper-400"></i> App
+            </button>
+        </div>
+
+        <!-- SECCIÓN 1: Perfil -->
+        <div class="relative inline-block mb-4 -mt-10">
+            <div class="w-35 h-35 sm:w-40 sm:h-40 rounded-full p-1 bg-gradient-to-tr from-copper-500 via-amber-200 to-copper-600 avatar-glow mx-auto">
+                <img src="https://i.postimg.cc/4xXwQRpM/Snap-Insta-to-703978969-18083059967139859-2156732333971670723-n-jpg.jpg" 
+                     alt="Luis Sandobal" 
+                     class="w-full h-full object-cover rounded-full border-2 border-navy-900">
+            </div>
+            <div class="absolute bottom-2 right-2 bg-copper-500 text-white w-8 h-8 rounded-full flex items-center justify-center border-2 border-navy-900 text-xs shadow-md">
+                <i class="fa-solid fa-check"></i>
+            </div>
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-1">Luis Sandobal</h1>
+        <p class="text-copper-400 font-semibold text-sm sm:text-base tracking-wide uppercase mb-3">Asesor Inmobiliario</p>
+        
+        <p class="text-slate-300 text-sm font-light leading-relaxed mb-6 italic max-w-xs mx-auto">
+            "Encuentro el hogar que estás buscando."
+        </p>
+
+        <!-- SECCIÓN 2: Botones de Acción Principales -->
+        <div class="grid grid-cols-2 gap-3 mb-6">
+            <a href="https://wa.me/59892927700?text=Hola%20Luis,%20me%20gustar%C3%ADa%20agendar%20una%20visita." 
+               target="_blank" 
+               class="copper-gradient-btn py-3 px-4 rounded-xl text-white font-semibold text-sm flex items-center justify-center gap-2">
+                <i class="fa-regular fa-calendar-check text-base"></i>
+                <span>Agendar visita</span>
+            </a>
+            <a href="tel:+59892927700" 
+               class="copper-outline-btn py-3 px-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2">
+                <i class="fa-solid fa-phone text-copper-400 text-sm"></i>
+                <span>Llamar</span>
+            </a>
+        </div>
+
+        <!-- SECCIÓN 3: Grilla de Íconos Interactivos -->
+        <div class="grid grid-cols-4 gap-3 mb-6">
+            <!-- Servicios -->
+            <button onclick="openModal('servicesModal')" class="flex flex-col items-center justify-center p-3 rounded-2xl bg-slate-800/40 border border-slate-700/50 hover:border-copper-500/50 hover:bg-slate-800/80 transition group">
+                <div class="w-10 h-10 rounded-xl bg-copper-500/10 flex items-center justify-center text-copper-400 mb-1.5 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-briefcase text-lg"></i>
+                </div>
+                <span class="text-[11px] text-slate-300 font-medium">Servicios</span>
+            </button>
+
+            <!-- Horarios -->
+            <button onclick="openModal('hoursModal')" class="flex flex-col items-center justify-center p-3 rounded-2xl bg-slate-800/40 border border-slate-700/50 hover:border-copper-500/50 hover:bg-slate-800/80 transition group">
+                <div class="w-10 h-10 rounded-xl bg-copper-500/10 flex items-center justify-center text-copper-400 mb-1.5 group-hover:scale-110 transition">
+                    <i class="fa-regular fa-clock text-lg"></i>
+                </div>
+                <span class="text-[11px] text-slate-300 font-medium">Horario</span>
+            </button>
+
+            <!-- QR Code -->
+            <button onclick="openModal('qrModal')" class="flex flex-col items-center justify-center p-3 rounded-2xl bg-slate-800/40 border border-slate-700/50 hover:border-copper-500/50 hover:bg-slate-800/80 transition group">
+                <div class="w-10 h-10 rounded-xl bg-copper-500/10 flex items-center justify-center text-copper-400 mb-1.5 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-qrcode text-lg"></i>
+                </div>
+                <span class="text-[11px] text-slate-300 font-medium">Código QR</span>
+            </button>
+
+            <!-- Redes & Ubicación -->
+            <button onclick="openModal('socialModal')" class="flex flex-col items-center justify-center p-3 rounded-2xl bg-slate-800/40 border border-slate-700/50 hover:border-copper-500/50 hover:bg-slate-800/80 transition group">
+                <div class="w-10 h-10 rounded-xl bg-copper-500/10 flex items-center justify-center text-copper-400 mb-1.5 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-share-nodes text-lg"></i>
+                </div>
+                <span class="text-[11px] text-slate-300 font-medium">Contacto</span>
+            </button>
+        </div>
+
+        <!-- SECCIÓN 4: Botón Guardar Contacto (vCard) -->
+        <button onclick="downloadVCard()" class="w-full py-3.5 px-4 rounded-xl bg-slate-800/90 hover:bg-slate-800 border border-copper-500/30 text-white font-medium text-sm flex items-center justify-center gap-2.5 transition group shadow-lg">
+            <i class="fa-solid fa-user-plus text-copper-400 group-hover:scale-110 transition"></i>
+            <span>Guardar Contacto en Agendador</span>
+        </button>
+
+        <!-- Footer signature -->
+        <div class="mt-6 pt-4 border-t border-slate-800/60 text-center">
+            <p class="text-[11px] text-slate-500">© 2026 Luis Sandobal · Asesoría Inmobiliaria Profesional</p>
+        </div>
+    </div>
+
+    <!-- OVERLAY -->
+    <div id="overlay" onclick="closeAllModals()" class="overlay fixed inset-0 bg-black/70 backdrop-blur-sm z-40"></div>
+
+    <!-- MODALES -->
+
+    <!-- Modal 1: Servicios -->
+    <div id="servicesModal" class="modal fixed z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-sm glass-modal rounded-3xl p-6 text-slate-200">
+        <div class="flex justify-between items-center mb-5 pb-3 border-b border-slate-800">
+            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-briefcase text-copper-400"></i> Servicios Profesionales
+            </h3>
+            <button onclick="closeModal('servicesModal')" class="text-slate-400 hover:text-white p-1">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+        <div class="space-y-3.5 text-left text-sm">
+            <div class="flex items-start gap-3 p-2.5 rounded-xl bg-slate-900/50 border border-slate-800">
+                <div class="w-8 h-8 rounded-lg bg-copper-500/10 flex items-center justify-center text-copper-400 shrink-0 mt-0.5">
+                    <i class="fa-solid fa-house-circle-check"></i>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white">Venta de Inmuebles</h4>
+                    <p class="text-xs text-slate-400">Comercialización estratégica y búsqueda de compradores calificados.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-3 p-2.5 rounded-xl bg-slate-900/50 border border-slate-800">
+                <div class="w-8 h-8 rounded-lg bg-copper-500/10 flex items-center justify-center text-copper-400 shrink-0 mt-0.5">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white">Alquileres</h4>
+                    <p class="text-xs text-slate-400">Gestión integral de alquileres con máximas garantías.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-3 p-2.5 rounded-xl bg-slate-900/50 border border-slate-800">
+                <div class="w-8 h-8 rounded-lg bg-copper-500/10 flex items-center justify-center text-copper-400 shrink-0 mt-0.5">
+                    <i class="fa-solid fa-calculator"></i>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white">Tasaciones</h4>
+                    <p class="text-xs text-slate-400">Valoración precisa de mercado para su propiedad.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-3 p-2.5 rounded-xl bg-slate-900/50 border border-slate-800">
+                <div class="w-8 h-8 rounded-lg bg-copper-500/10 flex items-center justify-center text-copper-400 shrink-0 mt-0.5">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white">Inversiones Inmobiliarias</h4>
+                    <p class="text-xs text-slate-400">Asesoramiento personalizado en proyectos de alta rentabilidad.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Horarios -->
+    <div id="hoursModal" class="modal fixed z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-sm glass-modal rounded-3xl p-6 text-slate-200">
+        <div class="flex justify-between items-center mb-5 pb-3 border-b border-slate-800">
+            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                <i class="fa-regular fa-clock text-copper-400"></i> Horario de Atención
+            </h3>
+            <button onclick="closeModal('hoursModal')" class="text-slate-400 hover:text-white p-1">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+        <div class="space-y-3 text-sm">
+            <div class="flex justify-between items-center p-3 rounded-xl bg-slate-900/50 border border-slate-800">
+                <span class="font-medium text-slate-300">Lunes a Viernes</span>
+                <span class="text-copper-400 font-semibold bg-copper-500/10 px-2.5 py-1 rounded-md text-xs border border-copper-500/20">09:00 - 19:00</span>
+            </div>
+            <div class="flex justify-between items-center p-3 rounded-xl bg-slate-900/50 border border-slate-800">
+                <span class="font-medium text-slate-300">Sábados</span>
+                <span class="text-copper-400 font-semibold bg-copper-500/10 px-2.5 py-1 rounded-md text-xs border border-copper-500/20">10:00 - 14:00</span>
+            </div>
+            <div class="flex justify-between items-center p-3 rounded-xl bg-slate-900/50 border border-slate-800">
+                <span class="font-medium text-slate-400">Domingos</span>
+                <span class="text-slate-500 font-medium text-xs">Cerrado</span>
+            </div>
+        </div>
+        <div class="mt-5 p-3 rounded-xl bg-copper-500/10 border border-copper-500/20 text-xs text-copper-300 flex items-center gap-2">
+            <i class="fa-solid fa-circle-info text-copper-400 text-sm"></i>
+            <span>Atención fuera de horario disponible mediante cita previa.</span>
+        </div>
+    </div>
+
+    <!-- Modal 3: Código QR -->
+    <div id="qrModal" class="modal fixed z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-sm glass-modal rounded-3xl p-6 text-slate-200 text-center">
+        <div class="flex justify-between items-center mb-4 pb-2 border-b border-slate-800">
+            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-qrcode text-copper-400"></i> Mi Código QR
+            </h3>
+            <button onclick="closeModal('qrModal')" class="text-slate-400 hover:text-white p-1">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+        <p class="text-xs text-slate-400 mb-4">Escanea para abrir esta tarjeta digital en tu móvil</p>
+        
+        <div class="bg-white p-4 rounded-2xl inline-block shadow-inner mb-4">
+            <div id="qrcode"></div>
+        </div>
+        
+        <p class="text-xs text-copper-400 font-medium">Luis Sandobal · Asesor Inmobiliario</p>
+    </div>
+
+    <!-- Modal 4: Redes & Ubicación -->
+    <div id="socialModal" class="modal fixed z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-sm glass-modal rounded-3xl p-6 text-slate-200">
+        <div class="flex justify-between items-center mb-5 pb-3 border-b border-slate-800">
+            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-share-nodes text-copper-400"></i> Redes y Contacto
+            </h3>
+            <button onclick="closeModal('socialModal')" class="text-slate-400 hover:text-white p-1">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+        <div class="space-y-3">
+            <a href="https://wa.me/59892927700" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-emerald-500/50 transition group">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm font-semibold text-white">WhatsApp</div>
+                        <div class="text-xs text-slate-400">+598 92 927 700</div>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-slate-500 text-xs group-hover:translate-x-1 transition"></i>
+            </a>
+
+            <a href="https://instagram.com/luissandobalrealstate" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-pink-500/50 transition group">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-pink-500/10 text-pink-400 flex items-center justify-center text-lg">
+                        <i class="fa-brands fa-instagram"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm font-semibold text-white">Instagram</div>
+                        <div class="text-xs text-slate-400">@luissandobalrealstate</div>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-slate-500 text-xs group-hover:translate-x-1 transition"></i>
+            </a>
+
+            <a href="https://facebook.com" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-blue-500/50 transition group">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center text-lg">
+                        <i class="fa-brands fa-facebook"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm font-semibold text-white">Facebook</div>
+                        <div class="text-xs text-slate-400">Luis Sandobal Real Estate</div>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-slate-500 text-xs group-hover:translate-x-1 transition"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Modal 5: Agregar a Pantalla de Inicio (PWA) -->
+    <div id="pwaModal" class="modal fixed z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-sm glass-modal rounded-3xl p-6 text-slate-200">
+        <div class="flex justify-between items-center mb-4 pb-2 border-b border-slate-800">
+            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-mobile-screen-button text-copper-400"></i> Instalar como App
+            </h3>
+            <button onclick="closeModal('pwaModal')" class="text-slate-400 hover:text-white p-1">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+        <p class="text-xs text-slate-300 mb-4">Añade esta tarjeta digital a tu pantalla de inicio para acceder rápidamente en cualquier momento.</p>
+        
+        <!-- iOS Tab/Instructions -->
+        <div class="space-y-3 mb-4">
+            <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-left">
+                <div class="font-semibold text-xs text-copper-400 mb-1.5 flex items-center gap-1.5">
+                    <i class="fa-brands fa-apple text-sm"></i> Para iPhone (iOS):
+                </div>
+                <ol class="text-xs text-slate-300 space-y-1 list-decimal list-inside">
+                    <li>Abre esta página en <b>Safari</b>.</li>
+                    <li>Toca el botón <b>Compartir</b> <i class="fa-solid fa-arrow-up-from-bracket text-copper-400"></i>.</li>
+                    <li>Selecciona <b>"Agregar a inicio"</b> <i class="fa-regular fa-square-plus text-copper-400"></i>.</li>
+                </ol>
+            </div>
+
+            <!-- Android Instructions -->
+            <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-left">
+                <div class="font-semibold text-xs text-copper-400 mb-1.5 flex items-center gap-1.5">
+                    <i class="fa-brands fa-android text-sm"></i> Para Android:
+                </div>
+                <ol class="text-xs text-slate-300 space-y-1 list-decimal list-inside">
+                    <li>Abre el menú de opciones (tres puntos <i class="fa-solid fa-ellipsis-vertical text-copper-400"></i>).</li>
+                    <li>Toca en <b>"Instalar aplicación"</b> o <b>"Agregar a la pantalla principal"</b>.</li>
+                </ol>
+            </div>
+        </div>
+
+        <button onclick="closeModal('pwaModal')" class="w-full py-2.5 rounded-xl bg-copper-500 text-white font-medium text-xs">Entendido</button>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Open Modal Function
+        function openModal(modalId) {
+            document.getElementById('overlay').classList.add('active');
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        // Close Modal Function
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            document.getElementById('overlay').classList.remove('active');
+        }
+
+        // Close all modals
+        function closeAllModals() {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(m => m.classList.remove('active'));
+            document.getElementById('overlay').classList.remove('active');
+        }
+
+        // Download vCard Function
+        function downloadVCard() {
+            const vCardData = `BEGIN:VCARD
+VERSION:3.0
+FN:Luis Sandobal
+TITLE:Asesor Inmobiliario
+TEL;TYPE=CELL:+59892927700
+NOTE:Encuentro el hogar que estás buscando.
+X-SOCIALPROFILE;TYPE=instagram:https://instagram.com/luissandobalrealstate
+END:VCARD`;
+
+            const blob = new Blob([vCardData], { type: 'text/vcard;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.setAttribute('download', 'Luis_Sandobal_Asesor_Inmobiliario.vcf');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Generate QR Code on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            const qrContainer = document.getElementById('qrcode');
+            if (qrContainer) {
+                new QRCode(qrContainer, {
+                    text: window.location.href || "https://luis-sandobal-inmobiliaria.com",
+                    width: 140,
+                    height: 140,
+                    colorDark : "#0a0f1d",
+                    colorLight : "#ffffff",
+                    correctLevel : QRCode.CorrectLevel.H
+                });
+            }
+        });
+    </script>
+</body>
+</html>
